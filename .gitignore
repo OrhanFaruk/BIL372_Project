@@ -1,0 +1,14 @@
+# Derleme çıktıları
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# IDE ve işletim sistemi dosyaları
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Günlükler
+*.log
