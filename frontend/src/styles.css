@@ -1,0 +1,85 @@
+/* YKS Koçluk — Mantine bileşenlerinin üzerine küçük yerleşim ve düz form öğesi stilleri */
+:root {
+  --muted: var(--mantine-color-dimmed);
+  --line: var(--mantine-color-gray-3);
+  --accent: var(--mantine-color-indigo-6);
+  --ok: var(--mantine-color-teal-7);
+  --warn: var(--mantine-color-orange-7);
+  --err: var(--mantine-color-red-7);
+}
+body { background: var(--mantine-color-gray-0); }
+.main { background: var(--mantine-color-gray-0); }
+p { margin: 6px 0; }
+h4 { font-size: 14px; margin: 12px 0 6px; }
+
+/* Üstte istatistik kutuları, iki sütunlu düzen */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.grid2.wide-left { grid-template-columns: 2fr 1fr; }
+.grid2 > .mantine-Card-root { margin-bottom: 0; }
+@media (max-width: 900px) { .grid2, .grid2.wide-left { grid-template-columns: 1fr; } }
+
+/* Sayfalardaki düz HTML form öğeleri Mantine görünümüne yaklaştırılır */
+button:not([class*="mantine"]) {
+  font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: white; color: var(--mantine-color-gray-8);
+  transition: background .15s, border-color .15s; align-self: flex-start;
+}
+button:not([class*="mantine"]):hover { background: var(--mantine-color-gray-0); border-color: var(--mantine-color-gray-5); }
+button:not([class*="mantine"]):disabled { opacity: .5; cursor: not-allowed; }
+button.primary:not([class*="mantine"]) { background: var(--accent); border-color: var(--accent); color: white; }
+button.link:not([class*="mantine"]) { border: 0; background: none; padding: 0; color: var(--accent); }
+button.link.bold { font-weight: 700; }
+select:not([class*="mantine"]), input:not([class*="mantine"]), textarea:not([class*="mantine"]) {
+  font: inherit; font-size: 14px; padding: 6px 10px; min-height: 34px;
+  border: 1px solid var(--line); border-radius: 8px; background: white; color: var(--mantine-color-gray-9);
+}
+select:not([class*="mantine"]):focus, input:not([class*="mantine"]):focus, textarea:not([class*="mantine"]):focus {
+  outline: none; border-color: var(--accent);
+}
+textarea:not([class*="mantine"]) { width: 100%; resize: vertical; margin-bottom: 8px; }
+label:not([class*="mantine"]) { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 500; color: var(--mantine-color-gray-7); }
+
+.toolbar { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 14px; }
+.picker { margin-bottom: 14px; max-width: 360px; }
+.form-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.form-row select { max-width: 420px; }
+.inline-form { display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.inline-form input[type=number] { width: 72px; }
+.small-input { width: 70px; }
+.row-actions { display: inline-flex; gap: 6px; }
+
+/* Renkli metinler */
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.error { color: var(--err); }
+.success { color: var(--ok); }
+.ok { color: var(--ok); font-weight: 600; }
+.warn { color: var(--warn); font-weight: 600; }
+code { font-size: 13px; background: var(--mantine-color-gray-1); padding: 1px 5px; border-radius: 4px; }
+
+/* Çizgi grafik */
+.chart svg { width: 100%; height: auto; }
+.chart .grid { stroke: var(--mantine-color-gray-2); }
+.chart .axis { fill: var(--muted); font-size: 11px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+.dl { display: grid; grid-template-columns: 160px 1fr; gap: 12px 16px; margin: 0; }
+.dl dt { color: var(--muted); }
+.dl dd { margin: 0; font-weight: 500; }
+.topic ul { margin: 4px 0 8px; padding-left: 20px; font-size: 14px; }
+
+/* Giriş ekranı arka planı */
+.login-bg { background: linear-gradient(135deg, var(--mantine-color-indigo-0), var(--mantine-color-gray-0) 60%); }
+
+/* Hafta panosu: 7 sütun, dar ekranda yatay kaydırılır */
+.week-board { display: grid; grid-template-columns: repeat(7, minmax(150px, 1fr)); gap: 10px; padding-bottom: 6px; }
+.day-col { background: var(--mantine-color-gray-0); overflow: hidden; }
+.day-col.is-today { border-color: var(--mantine-color-indigo-4); box-shadow: 0 0 0 1px var(--mantine-color-indigo-4); }
+.day-head { text-align: center; padding: 12px 6px 10px; background: white; border-bottom: 1px solid var(--line); }
+.day-col.is-today .day-head { background: var(--mantine-color-indigo-0); }
+.task-card { background: white; transition: box-shadow .15s, transform .15s; }
+.task-card:hover { box-shadow: var(--mantine-shadow-sm); transform: translateY(-1px); }
+.task-card.is-done { background: var(--mantine-color-teal-0); }
+.dashed-btn { border: 1px dashed var(--mantine-color-indigo-4); }
