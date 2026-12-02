@@ -33,8 +33,11 @@ database/
   05_sorgular.sql              5 analitik sorgu
   06_indeks_karsilastirma.sql  indeksli / indekssiz EXPLAIN ANALYZE karşılaştırması
   07_roller_ve_yetkiler.sql    roller ve GRANT / REVOKE
-  08_rapor_olcumleri.sql      rapor ölçümleri ve rol/kısıt kontrolleri (psql)
-docs/olcumler/                ham EXPLAIN ANALYZE çıktısı
+  08_rapor_olcumleri.sql       rapor ölçümleri ve rol/kısıt kontrolleri (psql)
+docs/
+  Final_Rapor.pdf              final rapor
+  YKS_EER.png                  EER diyagramı
+  olcumler/                    ham ölçüm çıktıları (rapor_olcumleri.txt, explain_cikti.txt)
 backend/                       Spring Boot uygulaması
 frontend/                      React arayüzü (kaynak kod)
 ```
@@ -195,8 +198,9 @@ ile toplu yükler:
 Satır sayıları ve aşağıdaki ölçümler aynı veritabanı kurulumunda, laptopta (i5-12500H,
 16 GB RAM, NVMe SSD, PostgreSQL 16.16) alınmıştır. [Ham EXPLAIN ANALYZE çıktısı](docs/olcumler/explain_cikti.txt),
 `06_indeks_karsilastirma.sql` betiğinin önbellek ısındıktan sonraki ikinci çalıştırmasına aittir.
-Tablo boyutları, rol ve kısıt kontrollerinin çıktısını yeniden almak için
-[`database/08_rapor_olcumleri.sql`](database/08_rapor_olcumleri.sql) betiğinin başındaki psql yönergesini izleyin.
+Satır sayıları, tablo boyutları, rol ve kısıt kontrollerinin ham çıktısı
+[`docs/olcumler/rapor_olcumleri.txt`](docs/olcumler/rapor_olcumleri.txt) dosyasındadır;
+yeniden almak için [`database/08_rapor_olcumleri.sql`](database/08_rapor_olcumleri.sql) betiğinin başındaki psql yönergesini izleyin.
 
 | Karşılaştırma | Tahmini maliyet (indekssiz → indeksli) | Gerçek süre (indekssiz → indeksli) |
 |---|---|---|
