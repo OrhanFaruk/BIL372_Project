@@ -23,6 +23,7 @@ bir web uygulaması.
 
 ```
 database/
+  hepsini_kur.sql              00+01+02+03+04+07'nin tek dosyası (tek seferde kurulum)
   00_sifirla.sql               yks şemasını siler (yalnızca baştan kurmak için)
   01_schema.sql                16 tablo + 2 view (ara rapordaki DDL, değiştirilmedi)
   01b_sema_kontrol.sql         şema kısıt testleri (17 test, sonunda ROLLBACK)
@@ -32,6 +33,8 @@ database/
   05_sorgular.sql              5 analitik sorgu
   06_indeks_karsilastirma.sql  indeksli / indekssiz EXPLAIN ANALYZE karşılaştırması
   07_roller_ve_yetkiler.sql    roller ve GRANT / REVOKE
+  08_rapor_olcumleri.sql      rapor ölçümleri ve rol/kısıt kontrolleri (psql)
+docs/olcumler/                ham EXPLAIN ANALYZE çıktısı
 backend/                       Spring Boot uygulaması
 frontend/                      React arayüzü (kaynak kod)
 ```
@@ -44,7 +47,10 @@ Node.js yalnızca arayüz kodunu değiştirecekler için gereklidir.
 ### 1) Veritabanı
 
 DBeaver'da **PostgreSQL** bağlantısı (`localhost:5432`, veritabanı `postgres`, kullanıcı `postgres`)
-açın. Aşağıdaki dosyaları **bu sırayla** açıp her birini **Alt+X (Execute script)** ile çalıştırın:
+açın.
+
+**Kısa yol:** `database/hepsini_kur.sql` dosyasını açıp **Alt+X** ile çalıştırın. Aşağıdaki 00, 01, 02, 03, 04 ve 07
+betiklerinin birleşik hâlidir; şemayı silip baştan kurar (1–3 dakika). Ayrı dosyalarla adım adım kurmak için: Aşağıdaki dosyaları **bu sırayla** açıp her birini **Alt+X (Execute script)** ile çalıştırın:
 
 | Sıra | Dosya | Süre | Not |
 |---|---|---|---|
@@ -182,19 +188,25 @@ ile toplu yükler:
 | plan_items | 468.313 |
 | practice_results | 256.128 |
 | student_outcomes | 240.120 |
-| outcome_events | ~207.000 |
+| outcome_events | 207.383 |
 | practice_exams | 64.032 |
-| study_plans | 52.026 |
+| study_plans | 52.028 |
 
-`06_indeks_karsilastirma.sql` ile ölçülen örnek sonuçlar (geliştirme ortamı; laptopta sayılar
-farklı çıkar ama oran benzerdir):
+Satır sayıları ve aşağıdaki ölçümler aynı veritabanı kurulumunda, laptopta (i5-12500H,
+16 GB RAM, NVMe SSD, PostgreSQL 16.16) alınmıştır. [Ham EXPLAIN ANALYZE çıktısı](docs/olcumler/explain_cikti.txt),
+`06_indeks_karsilastirma.sql` betiğinin önbellek ısındıktan sonraki ikinci çalıştırmasına aittir.
+Tablo boyutları, rol ve kısıt kontrollerinin çıktısını yeniden almak için
+[`database/08_rapor_olcumleri.sql`](database/08_rapor_olcumleri.sql) betiğinin başındaki psql yönergesini izleyin.
 
 | Karşılaştırma | Tahmini maliyet (indekssiz → indeksli) | Gerçek süre (indekssiz → indeksli) |
 |---|---|---|
-| S1 — %50 altı tamamlama | 9.104 → 769 | 34,9 ms → 1,3 ms |
-| S3 — tekrar gereken kazanımlar | 5.320 → 741 | 14,1 ms → 0,9 ms |
-| S5 — portföy sıralaması | 16.427 → 1.442 | 68,4 ms → 4,7 ms |
-| Denemeler menüsü (son 10 deneme) | 1.280 → 49 | 2,4 ms → 0,03 ms |
+| S1 — %50 altı tamamlama | 8.933 → 494 | 46,4 ms → 0,70 ms |
+| S3 — tekrar gereken kazanımlar | 5.320 → 741 | 34,7 ms → 0,66 ms |
+| S5 — portföy sıralaması | 13.014 → 1.442 | 69,1 ms → 5,0 ms |
+| Denemeler menüsü (son 10 deneme) | 1.280 → 49 | 3,61 ms → 0,04 ms |
+
+Sentetik veri tarihleri kurulum gününe göre üretildiği için farklı bir günde kurulan
+veritabanında satır sayıları ve süreler birkaç binde bir oranında değişebilir.
 
 S2 ve S4'te planlayıcı indeksi seçmez (büyük kısmı okunan tabloda Seq Scan + Hash Join daha ucuz).
 Bu, "indeks her zaman kullanılmaz" örneği olarak anlatılabilir.

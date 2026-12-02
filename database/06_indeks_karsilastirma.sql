@@ -12,7 +12,7 @@
 -- en alttaki "Execution Time" (gerçek süre) ve "Seq Scan" yerine "Index Scan" görülmesi.
 --
 -- DBeaver'da: dosyayı açıp Alt+X (Execute script). Her EXPLAIN ayrı bir sonuç sekmesinde çıkar.
--- Laptoptaki örnek ölçüm (312 bin plan maddesi) README'de tablo olarak verilmiştir.
+-- Laptoptaki ölçüm (468 bin plan maddesi) README'de tablo olarak, ham çıktısı docs/olcumler/explain_cikti.txt'de verilmiştir.
 --
 -- Not: S2 ve S4 bu dosyada yok. S2'de planlayıcı 64 bin satırlık denemeler tablosunu
 -- tek seferde okumayı (Seq Scan + Hash Join) daha ucuz buluyor; S4'teki NOT EXISTS de

@@ -594,7 +594,7 @@ CREATE INDEX ix_coach_assignments_active_coach
   ON yks.coach_assignments (coach_id) WHERE ends_at IS NULL;
 
 -- Plan -> plan maddeleri JOIN'i (Planım, Öğrenci Detayı, S1, S4, S5).
--- En büyük tablo (~312 bin satır) olduğu için en çok fark yaratan indeks budur.
+-- En büyük tablo (~468 bin satır) olduğu için en çok fark yaratan indeks budur.
 CREATE INDEX ix_plan_items_plan
   ON yks.plan_items (plan_id);
 
