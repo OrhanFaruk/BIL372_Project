@@ -1,0 +1,122 @@
+Sayfalama kullanımı kapalı.
+=== 1. VTYS sürümü ve ayarlar ===
+                           version                           
+-------------------------------------------------------------
+ PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit
+(1 satır)
+
+ server_encoding 
+-----------------
+ UTF8
+(1 satır)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 satır)
+
+ work_mem 
+----------
+ 4MB
+(1 satır)
+
+ random_page_cost 
+------------------
+ 4
+(1 satır)
+
+=== 2. Tablo satır sayıları ve boyutlar ===
+         tablo         | satir  | toplam_boyut 
+-----------------------+--------+--------------
+ plan_items            | 468313 | 53 MB
+ practice_results      | 256128 | 28 MB
+ student_outcomes      | 240120 | 35 MB
+ outcome_events        | 207383 | 29 MB
+ practice_exams        |  64032 | 7216 kB
+ study_plans           |  52028 | 7432 kB
+ coach_feedback        |  16008 | 2600 kB
+ coach_assignments     |   2401 | 376 kB
+ users                 |   2053 | 488 kB
+ student_profiles      |   2001 | 216 kB
+ learning_outcomes     |    120 | 80 kB
+ outcome_prerequisites |     80 | 24 kB
+ coach_profiles        |     51 | 24 kB
+ topics                |     40 | 40 kB
+ courses               |      8 | 40 kB
+ exam_cycles           |      1 | 40 kB
+(16 satır)
+
+ veritabani_boyutu 
+-------------------
+ 171 MB
+(1 satır)
+
+=== 3. İndeksler ===
+                     indeks                      |         tablo         |  boyut  
+-------------------------------------------------+-----------------------+---------
+ coach_assignments_pkey                          | coach_assignments     | 72 kB
+ ix_coach_assignments_active_coach               | coach_assignments     | 32 kB
+ uq_active_assignment                            | coach_assignments     | 88 kB
+ coach_feedback_pkey                             | coach_feedback        | 368 kB
+ ix_coach_feedback_student                       | coach_feedback        | 512 kB
+ coach_profiles_pkey                             | coach_profiles        | 16 kB
+ courses_exam_cycle_id_exam_type_name_key        | courses               | 16 kB
+ courses_pkey                                    | courses               | 16 kB
+ exam_cycles_exam_year_key                       | exam_cycles           | 16 kB
+ exam_cycles_pkey                                | exam_cycles           | 16 kB
+ learning_outcomes_pkey                          | learning_outcomes     | 16 kB
+ learning_outcomes_topic_id_code_key             | learning_outcomes     | 16 kB
+ ix_outcome_events_student_outcome               | outcome_events        | 6408 kB
+ outcome_events_pkey                             | outcome_events        | 4568 kB
+ outcome_prerequisites_pkey                      | outcome_prerequisites | 16 kB
+ ix_plan_items_plan                              | plan_items            | 4408 kB
+ plan_items_pkey                                 | plan_items            | 10 MB
+ ix_practice_exams_student_date                  | practice_exams        | 2000 kB
+ practice_exams_pkey                             | practice_exams        | 1416 kB
+ practice_results_pkey                           | practice_results      | 5640 kB
+ practice_results_practice_exam_id_course_id_key | practice_results      | 7928 kB
+ ix_student_outcomes_review                      | student_outcomes      | 120 kB
+ student_outcomes_pkey                           | student_outcomes      | 5280 kB
+ student_outcomes_student_id_outcome_id_key      | student_outcomes      | 10 MB
+ student_profiles_pkey                           | student_profiles      | 64 kB
+ study_plans_pkey                                | study_plans           | 1160 kB
+ study_plans_student_id_week_start_key           | study_plans           | 2344 kB
+ topics_course_id_name_key                       | topics                | 16 kB
+ topics_pkey                                     | topics                | 16 kB
+ users_email_key                                 | users                 | 96 kB
+ users_pkey                                      | users                 | 64 kB
+(31 satır)
+
+=== 4. Rol ve yetki gösterimi (hatalar beklenir) ===
+BEGIN
+SET
+psql.exe : psql:08_rapor_olcumleri.sql:34: ERROR:  permission denied for table users
+At line:1 char:1
++ & "C:\Program Files\PostgreSQL\16\bin\psql.exe" -U postgres -d postgr ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:08_rapor_o...for table users:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ROLLBACK
+BEGIN
+SET
+psql:08_rapor_olcumleri.sql:38: ERROR:  permission denied for table users
+ROLLBACK
+BEGIN
+SET
+psql:08_rapor_olcumleri.sql:42: ERROR:  permission denied for table plan_items
+ROLLBACK
+BEGIN
+SET
+psql:08_rapor_olcumleri.sql:53: ERROR:  duplicate key value violates unique constraint "uq_active_assignment"
+AYRINTI:  Key (student_id)=(103) already exists.
+psql:08_rapor_olcumleri.sql:58: ERROR:  new row for relation "plan_items" violates check constraint "plan_items_check"
+AYRINTI:  Failing row contains (2, 1, 120, 2026-11-15, 75, completed, null, null, 2026-12-02 11:03:36.588136+03, 1).
+UPDATE 1
+ROLLBACK
+=== 5. Kısıt gösterimi (hatalar beklenir) ===
+BEGIN
+ROLLBACK
+BEGIN
+ROLLBACK
+=== Bitti ===

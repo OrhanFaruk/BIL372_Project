@@ -25,7 +25,7 @@ CREATE INDEX ix_practice_exams_student_date
   ON yks.practice_exams (student_id, taken_on DESC);
 
 -- "Tekrar gerekli" kazanımlar (Kazanım Takibi, S3).
--- Kısmi indeks: 240 bin satırın yalnızca ~%2'si bu durumdadır.
+-- Kısmi indeks: 240 bin satırın yalnızca ~%3'ü (~8 bin satır) bu durumdadır.
 CREATE INDEX ix_student_outcomes_review
   ON yks.student_outcomes (student_id) WHERE status = 'review_needed';
 
